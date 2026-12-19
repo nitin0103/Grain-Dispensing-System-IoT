@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grain Dispenser | ESP32</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <p class="eyebrow">ESP32 · IoT PROJECT</p>
+      <h1>Grain Dispenser</h1>
+      <p class="sub">Monitor weight and control dispensing over your local Wi-Fi network.</p>
+    </header>
+    <section class="panel">
+      <div class="status-row"><span>System status</span><strong id="state" class="pill">Connecting…</strong></div>
+      <div class="weight"><span id="weight">--.-</span><small>g</small></div>
+      <p class="muted">Measured quantity since startup tare</p>
+      <div class="meter"><div id="bar"></div></div>
+      <div class="stats"><span>Target</span><strong id="target">— g</strong></div>
+      <div class="stats"><span>Sensor</span><strong id="sensor">Checking</strong></div>
+    </section>
+    <section class="panel">
+      <h2>Dispense grain</h2>
+      <label for="targetInput">Target quantity (grams)</label>
+      <input id="targetInput" type="number" min="1" max="50000" value="250" step="1">
+      <div class="actions">
+        <button id="start">Start dispensing</button>
+        <button id="stop" class="secondary">Stop</button>
+      </div>
+      <p id="message" class="message" role="status">Waiting for ESP32…</p>
+    </section>
+    <footer>Reference firmware · Local network only · Calibrate before use</footer>
+  </main>
+  <script src="/script.js"></script>
+</body>
+</html>
